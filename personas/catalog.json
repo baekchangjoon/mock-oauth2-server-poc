@@ -1,0 +1,109 @@
+{
+  "description": "페르소나 SSOT. l1=소셜 클레임(mock/config.json과 일치해야 함), l2=앱 시드(users-seed.json), l3=본인인증(WireMock 스텁)",
+  "personas": [
+    {
+      "id": "elementary-girl",
+      "name": "초등학생(여)",
+      "layers": {
+        "l1": { "sub": "persona-elementary-girl", "gender": "female", "age_range": "10~14", "birthyear": "2014" },
+        "l2": null,
+        "l3": null
+      },
+      "expectedPolicy": {
+        "ageGroup": "CHILD", "requiresGuardianConsent": true, "ageVerificationRequired": false,
+        "seniorBenefit": false, "militaryDiscount": false, "overseasKorean": false, "foreignerFlow": false
+      }
+    },
+    {
+      "id": "teen-boy",
+      "name": "청소년(남)",
+      "layers": {
+        "l1": { "sub": "persona-teen-boy", "gender": "male", "age_range": "15~19", "birthyear": "2008" },
+        "l2": null,
+        "l3": null
+      },
+      "expectedPolicy": {
+        "ageGroup": "TEEN", "requiresGuardianConsent": false, "ageVerificationRequired": false,
+        "seniorBenefit": false, "militaryDiscount": false, "overseasKorean": false, "foreignerFlow": false
+      }
+    },
+    {
+      "id": "adult-woman",
+      "name": "성인 여성",
+      "layers": {
+        "l1": { "sub": "persona-adult-woman", "gender": "female", "age_range": "30~39" },
+        "l2": null,
+        "l3": null
+      },
+      "expectedPolicy": {
+        "ageGroup": "ADULT", "requiresGuardianConsent": false, "ageVerificationRequired": false,
+        "seniorBenefit": false, "militaryDiscount": false, "overseasKorean": false, "foreignerFlow": false
+      }
+    },
+    {
+      "id": "senior-man",
+      "name": "노인(남)",
+      "layers": {
+        "l1": { "sub": "persona-senior-man", "gender": "male", "age_range": "60~69", "birthyear": "1958" },
+        "l2": null,
+        "l3": null
+      },
+      "expectedPolicy": {
+        "ageGroup": "SENIOR", "requiresGuardianConsent": false, "ageVerificationRequired": false,
+        "seniorBenefit": true, "militaryDiscount": false, "overseasKorean": false, "foreignerFlow": false
+      }
+    },
+    {
+      "id": "military-man",
+      "name": "군인",
+      "layers": {
+        "l1": { "sub": "persona-military-man", "gender": "male", "age_range": "20~29" },
+        "l2": { "userGrade": "MILITARY" },
+        "l3": null
+      },
+      "expectedPolicy": {
+        "ageGroup": "ADULT", "requiresGuardianConsent": false, "ageVerificationRequired": false,
+        "seniorBenefit": false, "militaryDiscount": true, "overseasKorean": false, "foreignerFlow": false
+      }
+    },
+    {
+      "id": "foreigner",
+      "name": "외국인",
+      "layers": {
+        "l1": { "sub": "persona-foreigner", "age_range": "20~29" },
+        "l2": null,
+        "l3": { "isForeigner": true, "nationality": "USA" }
+      },
+      "expectedPolicy": {
+        "ageGroup": "ADULT", "requiresGuardianConsent": false, "ageVerificationRequired": false,
+        "seniorBenefit": false, "militaryDiscount": false, "overseasKorean": false, "foreignerFlow": true
+      }
+    },
+    {
+      "id": "overseas-korean",
+      "name": "재외국민",
+      "layers": {
+        "l1": { "sub": "persona-overseas-korean", "age_range": "40~49" },
+        "l2": { "residency": "OVERSEAS_KOREAN" },
+        "l3": { "isForeigner": false, "ci": "FAKE_CI_OVERSEAS_001", "di": "FAKE_DI_OVERSEAS_001" }
+      },
+      "expectedPolicy": {
+        "ageGroup": "ADULT", "requiresGuardianConsent": false, "ageVerificationRequired": false,
+        "seniorBenefit": false, "militaryDiscount": false, "overseasKorean": true, "foreignerFlow": false
+      }
+    },
+    {
+      "id": "no-consent",
+      "name": "동의거부(연령/성별 미제공)",
+      "layers": {
+        "l1": { "sub": "persona-no-consent" },
+        "l2": null,
+        "l3": null
+      },
+      "expectedPolicy": {
+        "ageGroup": "UNKNOWN", "requiresGuardianConsent": false, "ageVerificationRequired": true,
+        "seniorBenefit": false, "militaryDiscount": false, "overseasKorean": false, "foreignerFlow": false
+      }
+    }
+  ]
+}
