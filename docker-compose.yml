@@ -33,8 +33,10 @@ services:
       SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_NAVER_AUTHORIZATION_URI: http://mock-oauth2-server:8080/naver/authorize
       SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_NAVER_TOKEN_URI: http://mock-oauth2-server:8080/naver/token
       SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_NAVER_USER_INFO_URI: http://wiremock:8080/v1/nid/me
+      SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_NAVER_JWK_SET_URI: http://mock-oauth2-server:8080/naver/jwks
       SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_NAVER_CLIENT_ID: blackbox-client
       SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_NAVER_CLIENT_SECRET: blackbox-secret
+      SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_NAVER_SCOPE: "openid,name"
       # --- B-1 Resource Server: 검증 이슈어를 mock으로 전환 ---
       SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://mock-oauth2-server:8080/kakao
       # --- L3 본인인증: WireMock 스텁으로 전환 ---
