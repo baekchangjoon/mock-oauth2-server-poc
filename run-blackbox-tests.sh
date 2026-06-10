@@ -3,7 +3,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-export JAVA_HOME=$(/usr/libexec/java_home -v 17)
+# macOS 로컬: 기본 JVM이 11인 환경을 위해 17+로 전환 (Linux/CI에서는 건너뜀)
+if [ -x /usr/libexec/java_home ]; then
+  JAVA_HOME=$(/usr/libexec/java_home -v 17)
+  export JAVA_HOME
+fi
 
 ./gradlew :app:bootJar
 docker compose up -d --build
