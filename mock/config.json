@@ -1,0 +1,37 @@
+{
+  "interactiveLogin": false,
+  "tokenCallbacks": [
+    {
+      "issuerId": "kakao",
+      "tokenExpiry": 3600,
+      "requestMappings": [
+        { "requestParam": "scope", "match": "persona:elementary-girl",
+          "claims": { "sub": "persona-elementary-girl", "gender": "female", "age_range": "10~14", "birthyear": "2014" } },
+        { "requestParam": "scope", "match": "persona:teen-boy",
+          "claims": { "sub": "persona-teen-boy", "gender": "male", "age_range": "15~19", "birthyear": "2008" } },
+        { "requestParam": "scope", "match": "persona:adult-woman",
+          "claims": { "sub": "persona-adult-woman", "gender": "female", "age_range": "30~39" } },
+        { "requestParam": "scope", "match": "persona:senior-man",
+          "claims": { "sub": "persona-senior-man", "gender": "male", "age_range": "60~69", "birthyear": "1958" } },
+        { "requestParam": "scope", "match": "persona:military-man",
+          "claims": { "sub": "persona-military-man", "gender": "male", "age_range": "20~29" } },
+        { "requestParam": "scope", "match": "persona:foreigner",
+          "claims": { "sub": "persona-foreigner", "age_range": "20~29" } },
+        { "requestParam": "scope", "match": "persona:overseas-korean",
+          "claims": { "sub": "persona-overseas-korean", "age_range": "40~49" } },
+        { "requestParam": "scope", "match": "persona:no-consent",
+          "claims": { "sub": "persona-no-consent" } },
+        { "requestParam": "grant_type", "match": "authorization_code",
+          "claims": { "sub": "kakao-user-123", "nickname": "테스트유저", "gender": "female", "age_range": "30~39", "birthyear": "1990" } }
+      ]
+    },
+    {
+      "issuerId": "naver",
+      "tokenExpiry": 3600,
+      "requestMappings": [
+        { "requestParam": "grant_type", "match": "authorization_code",
+          "claims": { "sub": "naver-user-456" } }
+      ]
+    }
+  ]
+}
