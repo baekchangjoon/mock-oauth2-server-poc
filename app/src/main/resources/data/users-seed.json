@@ -1,0 +1,4 @@
+{
+  "persona-military-man": { "userGrade": "MILITARY", "residency": null },
+  "persona-overseas-korean": { "userGrade": null, "residency": "OVERSEAS_KOREAN" }
+}
