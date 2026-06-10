@@ -90,6 +90,7 @@ class OAuth2LoginBlackBoxTest {
 
         // 세션 고정 공격 방어로 로그인 성공 시 세션 ID가 교체된다
         String authenticatedSession = callback.cookie("JSESSIONID");
-        return authenticatedSession != null ? authenticatedSession : preLoginSession;
+        assertThat(authenticatedSession).as("로그인 성공 시 인증 세션 쿠키가 재발급되어야 함").isNotNull();
+        return authenticatedSession;
     }
 }

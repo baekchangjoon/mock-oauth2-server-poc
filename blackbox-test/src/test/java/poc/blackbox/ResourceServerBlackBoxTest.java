@@ -39,8 +39,11 @@ class ResourceServerBlackBoxTest {
     @DisplayName("시나리오3: 서명 변조 토큰 → 401")
     void tamperedTokenReturns401() {
         String token = issueToken("kakao", "blackbox");
-        char lastChar = token.charAt(token.length() - 1);
-        String tampered = token.substring(0, token.length() - 1) + (lastChar == 'A' ? 'B' : 'A');
+        String[] parts = token.split("\\.");
+        char[] signature = parts[2].toCharArray();
+        int middle = signature.length / 2;
+        signature[middle] = signature[middle] == 'A' ? 'B' : 'A';
+        String tampered = parts[0] + "." + parts[1] + "." + new String(signature);
 
         given()
                 .header("Authorization", "Bearer " + tampered)
