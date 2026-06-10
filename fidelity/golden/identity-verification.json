@@ -1,0 +1,12 @@
+{
+  "status": "VERIFIED",
+  "verifiedCustomer": {
+    "name": "테스트외국인",
+    "gender": "MALE",
+    "birthDate": "1992-05-01",
+    "isForeigner": true,
+    "nationality": "USA",
+    "ci": "FAKE_CI_FOREIGNER_001",
+    "di": "FAKE_DI_FOREIGNER_001"
+  }
+}

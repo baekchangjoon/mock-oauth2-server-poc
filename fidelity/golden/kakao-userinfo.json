@@ -1,0 +1,26 @@
+{
+  "id": 123456789,
+  "connected_at": "2026-01-01T00:00:00Z",
+  "kakao_account": {
+    "profile_nickname_needs_agreement": false,
+    "profile": {
+      "nickname": "테스트유저"
+    },
+    "has_gender": true,
+    "gender_needs_agreement": false,
+    "gender": "female",
+    "has_age_range": true,
+    "age_range_needs_agreement": false,
+    "age_range": "30~39",
+    "has_birthyear": true,
+    "birthyear_needs_agreement": false,
+    "birthyear": "1990",
+    "has_birthday": true,
+    "birthday_needs_agreement": false,
+    "birthday": "0315",
+    "email_needs_agreement": false,
+    "is_email_valid": true,
+    "is_email_verified": true,
+    "email": "masked@example.com"
+  }
+}

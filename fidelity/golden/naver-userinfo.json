@@ -1,0 +1,16 @@
+{
+  "sub": "naver-user-456",
+  "resultcode": "00",
+  "message": "success",
+  "response": {
+    "id": "naverUser456ABCdef",
+    "gender": "F",
+    "age": "30-39",
+    "birthday": "03-15",
+    "birthyear": "1990",
+    "name": "테스트유저",
+    "email": "masked@example.com",
+    "mobile": "010-0000-0000",
+    "profile_image": "https://example.com/profile.jpg"
+  }
+}
