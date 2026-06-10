@@ -1,0 +1,19 @@
+{
+  "request": { "method": "GET", "urlPath": "/identity-verifications/persona-overseas-korean" },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "status": "VERIFIED",
+      "verifiedCustomer": {
+        "name": "테스트재외국민",
+        "gender": "FEMALE",
+        "birthDate": "1980-11-20",
+        "isForeigner": false,
+        "nationality": "KOR",
+        "ci": "FAKE_CI_OVERSEAS_001",
+        "di": "FAKE_DI_OVERSEAS_001"
+      }
+    }
+  }
+}

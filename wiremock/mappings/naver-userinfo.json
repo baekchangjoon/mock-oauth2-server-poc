@@ -1,0 +1,8 @@
+{
+  "request": { "method": "GET", "urlPath": "/v1/nid/me" },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json;charset=UTF-8" },
+    "bodyFileName": "naver-userinfo.json"
+  }
+}
