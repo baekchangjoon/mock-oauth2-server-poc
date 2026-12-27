@@ -19,6 +19,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Run unit tests (no environment required)
         run: ./gradlew :app:test :fidelity:test
+      - name: Upload test results (JUnit XML)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: junit-unit
+          path: '**/build/test-results/**/TEST-*.xml'
+          if-no-files-found: warn
+          retention-days: 90
 
   blackbox-e2e:
     name: blackbox-e2e
@@ -32,6 +40,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Run out-of-process blackbox suite (compose up → 18 tests → down)
         run: ./run-blackbox-tests.sh
+      - name: Upload test results (JUnit XML)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: junit-api
+          path: '**/build/test-results/**/TEST-*.xml'
+          if-no-files-found: warn
+          retention-days: 90
       - name: Upload test reports on failure
         if: failure()
         uses: actions/upload-artifact@v4
